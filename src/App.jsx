@@ -1,5 +1,17 @@
 import { useState } from "react";
-import { products, categories, money, img } from "./data.js";
+import { products, categories, money, photo, fallback } from "./data.js";
+
+function Img(props) {
+  return (
+    <img
+      {...props}
+      onError={(e) => {
+        e.currentTarget.onerror = null;
+        e.currentTarget.src = fallback;
+      }}
+    />
+  );
+}
 
 export default function App() {
   const [cat, setCat] = useState("Бүгд");
@@ -44,7 +56,7 @@ export default function App() {
           <p>Монгол урчуудын гоёл чимэглэл, эсгий болон гэр ахуйн бүтээлийг нэг дороос.</p>
           <a className="btn" href="#shop">Бүтээл үзэх</a>
         </div>
-        <img src={img("handmade,jewelry", 11)} alt="Гар урлалын гоёл" />
+        <Img src={photo("hero.jpg")} alt="Гар урлалын гоёл" />
       </section>
 
       <main id="shop">
@@ -60,7 +72,7 @@ export default function App() {
         <div className="grid">
           {list.map((p) => (
             <article key={p.id}>
-              <img src={p.img} alt={p.name} loading="lazy" onClick={() => setSelected(p)} />
+              <Img src={p.img} alt={p.name} loading="lazy" onClick={() => setSelected(p)} />
               <h3>{p.name}</h3>
               <p>{money(p.price)}</p>
               <button className="btn" onClick={() => change(p.id, 1)}>Сагсанд нэмэх</button>
@@ -80,7 +92,7 @@ export default function App() {
       {selected && (
         <div className="overlay" onClick={() => setSelected(null)}>
           <div className="modal" onClick={(e) => e.stopPropagation()}>
-            <img src={selected.img} alt={selected.name} />
+            <Img src={selected.img} alt={selected.name} />
             <h3>{selected.name}</h3>
             <p>{selected.desc}</p>
             <p><b>{money(selected.price)}</b></p>
